@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neocloud & Bitcoin Miner Conversion — Sector Overview 2026</title>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: #1e2d47;
+      --accent: #3b82f6;
+      --accent2: #10b981;
+      --accent3: #f59e0b;
+      --accent4: #ef4444;
+      --accent5: #8b5cf6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tag-bg: rgba(59,130,246,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f2027 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 40px 40px;
+    }
+    .header-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid;
+    }
+    .badge-blue   { color: #60a5fa; border-color: #1d4ed8; background: rgba(29,78,216,.15); }
+    .badge-green  { color: #34d399; border-color: #059669; background: rgba(5,150,105,.15); }
+    .badge-yellow { color: #fbbf24; border-color: #d97706; background: rgba(217,119,6,.15); }
+    .badge-purple { color: #a78bfa; border-color: #7c3aed; background: rgba(124,58,237,.15); }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #e2e8f0, #93c5fd, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .header-sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .header-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .stat-item { }
+    .stat-value { font-size: 24px; font-weight: 700; color: #60a5fa; }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ── NAV / TOC ── */
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+    }
+    .nav a:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px 80px; }
+    section { padding-top: 56px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #f1f5f9;
+    }
+    h3 { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-bottom: 8px; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* ── METRIC CARDS ── */
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .metric-card .m-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+    .metric-card .m-value { font-size: 26px; font-weight: 700; }
+    .metric-card .m-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .m-blue   { color: #60a5fa; }
+    .m-green  { color: #34d399; }
+    .m-yellow { color: #fbbf24; }
+    .m-purple { color: #a78bfa; }
+    .m-red    { color: #f87171; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      background: var(--surface2);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,.025); }
+    tbody td { padding: 10px 14px; vertical-align: top; }
+    .td-company { font-weight: 600; color: #f1f5f9; }
+    .td-ticker { font-size: 11px; color: var(--muted); }
+    .up   { color: #34d399; }
+    .down { color: #f87171; }
+    .neutral { color: var(--muted); }
+
+    /* ── COMPANY PROFILES ── */
+    .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .company-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .company-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .company-name { font-size: 16px; font-weight: 700; color: #f1f5f9; }
+    .company-ticker { font-size: 12px; color: var(--muted); }
+    .company-type-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .type-neocloud  { background: rgba(59,130,246,.15); color: #60a5fa; border: 1px solid #1d4ed8; }
+    .type-miner     { background: rgba(245,158,11,.15); color: #fbbf24; border: 1px solid #d97706; }
+    .type-hybrid    { background: rgba(139,92,246,.15); color: #a78bfa; border: 1px solid #7c3aed; }
+    .company-body { padding: 16px 20px; }
+    .company-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
+    .company-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .cm { }
+    .cm-label { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+    .cm-val { font-size: 15px; font-weight: 700; }
+    .company-bullets { list-style: none; padding: 0; }
+    .company-bullets li {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .company-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── BAR CHART ── */
+    .bar-chart { }
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar-label { font-size: 12px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+    .bar-track {
+      flex: 1;
+      height: 24px;
+      background: var(--surface2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: width .5s ease;
+    }
+    .bar-blue   { background: linear-gradient(90deg, #1d4ed8, #3b82f6); color: #bfdbfe; }
+    .bar-green  { background: linear-gradient(90deg, #065f46, #10b981); color: #a7f3d0; }
+    .bar-yellow { background: linear-gradient(90deg, #92400e, #f59e0b); color: #fde68a; }
+    .bar-purple { background: linear-gradient(90deg, #4c1d95, #8b5cf6); color: #ddd6fe; }
+    .bar-red    { background: linear-gradient(90deg, #7f1d1d, #ef4444); color: #fecaca; }
+    .bar-cyan   { background: linear-gradient(90deg, #164e63, #06b6d4); color: #a5f3fc; }
+
+    /* ── RISK MATRIX ── */
+    .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .risk-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      border-left: 3px solid;
+    }
+    .risk-high   { border-left-color: #ef4444; }
+    .risk-med    { border-left-color: #f59e0b; }
+    .risk-low    { border-left-color: #10b981; }
+    .risk-title  { font-size: 13px; font-weight: 600; color: #f1f5f9; margin-bottom: 4px; }
+    .risk-desc   { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PREDICTION CARDS ── */
+    .prediction-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .pred-scenario { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+    .pred-bull { color: #34d399; }
+    .pred-base { color: #60a5fa; }
+    .pred-bear { color: #f87171; }
+    .pred-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+    .pred-prob {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .pred-points { list-style: none; padding: 0; }
+    .pred-points li {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 3px 0 3px 14px;
+      position: relative;
+    }
+    .pred-points li::before { content: '·'; position: absolute; left: 4px; color: inherit; font-size: 16px; line-height: 1; }
+
+    /* ── VALUATION TABLE ── */
+    .val-row td:first-child { font-weight: 600; color: #f1f5f9; }
+
+    /* ── TREND ITEMS ── */
+    .trend-list { display: flex; flex-direction: column; gap: 12px; }
+    .trend-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .trend-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .trend-title { font-size: 13px; font-weight: 600; color: #f1f5f9; margin-bottom: 4px; }
+    .trend-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      margin-top: 56px;
+      padding: 16px 20px;
+      background: rgba(245,158,11,.05);
+      border: 1px solid rgba(245,158,11,.2);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+    /* ── PILL ── */
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .pill-buy    { background: rgba(16,185,129,.15); color: #34d399; }
+    .pill-hold   { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .pill-sell   { background: rgba(239,68,68,.15);  color: #f87171; }
+    .pill-strong-buy { background: rgba(16,185,129,.25); color: #6ee7b7; font-weight: 800; }
+
+    /* ── PROGRESS ── */
+    .progress-wrap { margin: 6px 0; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .progress-bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .header { padding: 32px 20px; }
+      .container { padding: 0 20px 60px; }
+      .nav { padding: 0 20px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .company-grid { grid-template-columns: 1fr; }
+      .company-metrics { grid-template-columns: 1fr 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SCROLL SMOOTH */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<div class="header">
+  <div class="header-meta">
+    <span class="badge badge-blue">Sector Overview</span>
+    <span class="badge badge-green">AI Infrastructure</span>
+    <span class="badge badge-yellow">Crypto Miners → AI</span>
+    <span class="badge badge-purple">March 2026</span>
+  </div>
+  <h1>Neocloud &amp; Bitcoin Miner Conversion<br>Sector Review &amp; Market Predictions</h1>
+  <p class="header-sub">CoreWeave · IREN · BitDeer · Lambda Labs · Nebius · Crusoe · Applied Digital</p>
+  <div class="header-stats">
+    <div class="stat-item">
+      <div class="stat-value">$35B</div>
+      <div class="stat-label">Neocloud Market 2026E</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">46%</div>
+      <div class="stat-label">Market CAGR 2026–31</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">$237B</div>
+      <div class="stat-label">Projected Market 2031E</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">25×</div>
+      <div class="stat-label">AI Rev / MW vs. Mining</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">$380B+</div>
+      <div class="stat-label">Hyperscaler CapEx 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="nav">
+  <a href="#market">Market Overview</a>
+  <a href="#pivot">Miner Pivot Thesis</a>
+  <a href="#companies">Company Profiles</a>
+  <a href="#comps">Comps Table</a>
+  <a href="#valuation">Valuation</a>
+  <a href="#trends">Key Trends</a>
+  <a href="#risks">Risks</a>
+  <a href="#outlook">Market Predictions</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════ 1. MARKET OVERVIEW ══════════════════════ -->
+<section id="market">
+  <div class="section-label">§ 01 — Market Overview</div>
+  <h2>The Neocloud Market: Fastest-Growing Cloud Segment</h2>
+
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="metric-card">
+      <div class="m-label">TAM 2026E</div>
+      <div class="m-value m-blue">$35.2B</div>
+      <div class="m-sub">+46% CAGR to 2031</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">GPUaaS 2026E</div>
+      <div class="m-value m-green">$7.4B</div>
+      <div class="m-sub">+29% CAGR to 2031</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">N. America Share</div>
+      <div class="m-value m-yellow">41%</div>
+      <div class="m-sub">APAC fastest at +54% CAGR</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">Enterprise Adoption</div>
+      <div class="m-value m-purple">90%</div>
+      <div class="m-sub">using, trialing, or planning</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Market Size Progression</h3>
+      <br/>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">2023</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:4%">$3.2B</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2024</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:8%">$7B</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2025</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:14%">$24B</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2026E</div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:21%">$35B</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2028E</div>
+          <div class="bar-track"><div class="bar-fill bar-yellow" style="width:48%">$85B</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2031E</div>
+          <div class="bar-track"><div class="bar-fill bar-purple" style="width:100%">$237B</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>What Is a Neocloud?</h3>
+      <br/>
+      <p style="color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:14px;">Specialized cloud providers built entirely around high-performance GPUs, purpose-built for demanding AI/ML workloads. Unlike AWS/Azure/GCP, neoclouds deliver:</p>
+      <div class="trend-list">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#60a5fa;font-size:18px;flex-shrink:0;">⚡</div>
+          <div><div class="trend-title">62–85% cheaper GPUs</div><div class="trend-desc">H100 at ~$1.39/hr vs. $3.67/hr on Azure. Cost advantage drives enterprise adoption.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#34d399;font-size:18px;flex-shrink:0;">🎯</div>
+          <div><div class="trend-title">Bare-metal AI clusters</div><div class="trend-desc">Optimized InfiniBand fabrics, NVLink topology, and dedicated networking for model training.</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#f59e0b;font-size:18px;flex-shrink:0;">🔌</div>
+          <div><div class="trend-title">Power &amp; energy scale</div><div class="trend-desc">Purpose-designed data centers with 100–1,400 MW of grid-connected power.</div></div>
+        </div>
+      </div>
+      <hr/>
+      <p style="font-size:12px;color:var(--muted);">Industry structure: ~200 active neocloud providers in 2026. Consolidation expected to reduce to ~40 significant players by 2027.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 2. MINER PIVOT THESIS ══════════════════════ -->
+<section id="pivot">
+  <div class="section-label">§ 02 — The Conversion Thesis</div>
+  <h2>Bitcoin Miners → AI/HPC Infrastructure: Why Now</h2>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="metric-card">
+      <div class="m-label">AI Revenue / MW</div>
+      <div class="m-value m-green">25×</div>
+      <div class="m-sub">vs. Bitcoin mining revenue/MW</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">VanEck Revenue Opportunity</div>
+      <div class="m-value m-blue">$38B</div>
+      <div class="m-sub">Annual if partial conversion</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">AI Data Center Cost / MW</div>
+      <div class="m-value m-yellow">$11M</div>
+      <div class="m-sub">vs. $350–400K for BTC farm</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Why Miners Have a Structural Advantage</h3>
+      <br/>
+      <div class="trend-list">
+        <div class="trend-item">
+          <div class="trend-icon">🏭</div>
+          <div>
+            <div class="trend-title">Existing Power Infrastructure</div>
+            <div class="trend-desc">Miners already hold massive power purchase agreements (PPAs) and grid connections — the scarcest commodity in AI infrastructure. Typical greenfield AI data center: 2–4 year lead time. Miners: 6–18 months for conversion.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">❄️</div>
+          <div>
+            <div class="trend-title">Cooling &amp; Thermal Systems</div>
+            <div class="trend-desc">Industrial-grade cooling infrastructure from Bitcoin ASIC operations maps directly to GPU thermal requirements. Liquid cooling retrofits cheaper than greenfield.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">📉</div>
+          <div>
+            <div class="trend-title">Halving Economics Pressure</div>
+            <div class="trend-desc">April 2024 halving cut block rewards to 3.125 BTC. At flat Bitcoin prices, per-MW mining profitability drops ~50%. AI workloads offer 24/7 contracted revenue unlinked to crypto cycles.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">📊</div>
+          <div>
+            <div class="trend-title">Re-Rating Opportunity</div>
+            <div class="trend-desc">Pure-play AI infrastructure companies trade at 8–12× EV/Revenue. Bitcoin miners historically at 2–5×. Conversion unlocks a significant valuation multiple expansion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Conversion Progress: Industry Bifurcation</h3>
+      <br/>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">The sector is splitting into three cohorts based on AI conversion velocity:</p>
+
+      <div style="margin-bottom:16px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span style="color:#34d399;font-weight:600;">Full Pivot — IREN</span><span>90%+ AI focus</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%;background:linear-gradient(90deg,#065f46,#10b981);"></div></div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span style="color:#60a5fa;font-weight:600;">Aggressive Hybrid — APLD</span><span>60–70% AI</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:65%;background:linear-gradient(90deg,#1d4ed8,#3b82f6);"></div></div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span style="color:#a78bfa;font-weight:600;">Balanced — BTDR</span><span>~30% AI (scaling)</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%;background:linear-gradient(90deg,#4c1d95,#8b5cf6);"></div></div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div class="progress-wrap">
+          <div class="progress-label"><span style="color:#fbbf24;font-weight:600;">Pure Miners — MARA, RIOT</span><span>&lt;10% AI</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:10%;background:linear-gradient(90deg,#92400e,#f59e0b);"></div></div>
+        </div>
+      </div>
+
+      <hr/>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7;"><strong style="color:#f1f5f9;">Key Observation:</strong> IREN's stock surged ~600% peak-to-trough over the past 52 weeks while pure-play miners like MARA returned single digits. AI conversion velocity is directly correlated with equity outperformance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 3. COMPANY PROFILES ══════════════════════ -->
+<section id="companies">
+  <div class="section-label">§ 03 — Company Profiles</div>
+  <h2>Key Players: Neoclouds &amp; Converting Miners</h2>
+
+  <div class="company-grid">
+
+    <!-- CoreWeave -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">CoreWeave</div>
+          <div class="company-ticker">NASDAQ: CRWV · IPO Mar 2025 @ $40</div>
+        </div>
+        <span class="company-type-badge type-neocloud">Pure Neocloud</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">The undisputed neocloud market leader. Built from a crypto mining background, CoreWeave transformed into the largest independent AI cloud provider with NVIDIA as a direct investor and strategic partner. Operates purpose-built GPU data centers for training and inference.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">2025 Revenue</div><div class="cm-val m-blue">$5.1B</div></div>
+          <div class="cm"><div class="cm-label">Rev Growth YoY</div><div class="cm-val m-green">+170%</div></div>
+          <div class="cm"><div class="cm-label">Backlog (Dec '25)</div><div class="cm-val m-yellow">$66.8B</div></div>
+          <div class="cm"><div class="cm-label">Peak Mkt Cap</div><div class="cm-val m-purple">~$75B</div></div>
+          <div class="cm"><div class="cm-label">NVIDIA Investment</div><div class="cm-val m-green">$2.0B</div></div>
+          <div class="cm"><div class="cm-label">Rating</div><div class="cm-val"><span class="pill pill-buy">Buy</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>Microsoft = 65–67% of revenue; OpenAI committed $22.4B; Meta $14.2B</li>
+          <li>98% take-or-pay contracts — exceptional revenue visibility</li>
+          <li>CapEx may exceed $30B in 2026; debt-to-equity &gt;7×</li>
+          <li>H100 at $1.39/hr vs. Azure's $3.67/hr — 62% cost advantage</li>
+          <li>NVIDIA investing $2B at $87.20/share in Jan 2026 expansion</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- IREN -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">IREN (Iris Energy)</div>
+          <div class="company-ticker">NASDAQ: IREN · Former Bitcoin Miner</div>
+        </div>
+        <span class="company-type-badge type-hybrid">Miner → AI Leader</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">Australia-founded, Texas-based digital infrastructure company aggressively pivoting from green Bitcoin mining to AI cloud. Secured a landmark $9.7B Microsoft contract in 2025. Building toward 140,000 GPUs and $3.4B ARR by end-2026.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">FY2025 Revenue</div><div class="cm-val m-blue">$501M</div></div>
+          <div class="cm"><div class="cm-label">Rev Growth YoY</div><div class="cm-val m-green">+168%</div></div>
+          <div class="cm"><div class="cm-label">2026E AI ARR Target</div><div class="cm-val m-yellow">$3.4B</div></div>
+          <div class="cm"><div class="cm-label">GPUs Deployed</div><div class="cm-val m-purple">23K→140K</div></div>
+          <div class="cm"><div class="cm-label">Power Secured</div><div class="cm-val m-green">4.5+ GW</div></div>
+          <div class="cm"><div class="cm-label">Rating</div><div class="cm-val"><span class="pill pill-strong-buy">Strong Buy</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>$9.7B Microsoft AI Cloud contract; $3.6B GPU financing secured</li>
+          <li>Sweetwater 1 — 1.4 GW facility in West Texas, online April 2026</li>
+          <li>$2.3B ARR under contract; targeting $3.7B+ by end-2026</li>
+          <li>NVIDIA preferred partnership for GPU procurement priority</li>
+          <li>Stock surged ~600% peak; Roth Capital targets $82/share</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BitDeer -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">Bitdeer Technologies</div>
+          <div class="company-ticker">NASDAQ: BTDR · Jihan Wu-Founded</div>
+        </div>
+        <span class="company-type-badge type-hybrid">Miner → AI Hybrid</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">Founded by Bitmain co-founder Jihan Wu, Bitdeer operates one of the world's largest Bitcoin mining businesses while executing a measured pivot to AI data centers. Unique among miners for vertically integrating ASIC chip design (Sealminer). Sold its entire Bitcoin treasury to fund AI transition in Feb 2026.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">Hashrate</div><div class="cm-val m-blue">68 EH/s</div></div>
+          <div class="cm"><div class="cm-label">AI ARR (Current)</div><div class="cm-val m-green">$21M</div></div>
+          <div class="cm"><div class="cm-label">2026E AI ARR Target</div><div class="cm-val m-yellow">$2B+</div></div>
+          <div class="cm"><div class="cm-label">AI IT Load Target</div><div class="cm-val m-purple">200 MW</div></div>
+          <div class="cm"><div class="cm-label">Ohio Site</div><div class="cm-val m-green">570 MW</div></div>
+          <div class="cm"><div class="cm-label">Rating</div><div class="cm-val"><span class="pill pill-strong-buy">Strong Buy</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>570 MW Clarington Ohio campus — power available Q3 2026 (1yr ahead)</li>
+          <li>Converting Norway (175 MW) + Washington + Tennessee sites to AI</li>
+          <li>$375M senior convertible note; sold BTC treasury entirely Feb 2026</li>
+          <li>Avg analyst PT $29.90 (10 analysts: Strong Buy); trades at 4.3× EV/Rev vs. peer 8.6×</li>
+          <li>Sealminer ASIC chip — proprietary silicon hedge (though delayed)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Lambda Labs -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">Lambda Labs</div>
+          <div class="company-ticker">Private · Series D Dec 2024</div>
+        </div>
+        <span class="company-type-badge type-neocloud">Pure Neocloud</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">Pure-play neocloud built for AI developers. Brands itself as the "AI developer cloud," offering not only cloud GPUs but also on-premises private cloud GPU clusters. Backed by NVIDIA. Vision: "One GPU, one person" — democratizing AI compute access.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">Stage</div><div class="cm-val m-blue">Private</div></div>
+          <div class="cm"><div class="cm-label">Series D Raise</div><div class="cm-val m-green">$480M</div></div>
+          <div class="cm"><div class="cm-label">GPU Fleet Target</div><div class="cm-val m-yellow">65,000</div></div>
+          <div class="cm"><div class="cm-label">GPU</div><div class="cm-val m-purple">H100</div></div>
+          <div class="cm"><div class="cm-label">Investor</div><div class="cm-val m-green">NVIDIA</div></div>
+          <div class="cm"><div class="cm-label">Status</div><div class="cm-val"><span class="pill pill-buy">Watch</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>$480M Series D (Dec 2024) for multi-datacenter GPU deployment</li>
+          <li>Competitive edge: one-click clusters, developer UX, NVIDIA backing</li>
+          <li>On-prem + cloud = hybrid strategy targeting enterprise AI teams</li>
+          <li>IPO candidate; watching for 2026 listing</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nebius -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">Nebius Group</div>
+          <div class="company-ticker">NASDAQ: NBIS · Former Yandex Assets</div>
+        </div>
+        <span class="company-type-badge type-neocloud">Pure Neocloud</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">European-focused AI cloud spun from Yandex's non-Russian assets. Operates data centers in Europe with a 5-year, multibillion-dollar partnership with Microsoft to supply Azure with GPU capacity. Targeting 800 MW–1 GW connected capacity by end-2026.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">CapEx FY2025</div><div class="cm-val m-blue">$2.0B</div></div>
+          <div class="cm"><div class="cm-label">Capacity Target</div><div class="cm-val m-green">1 GW</div></div>
+          <div class="cm"><div class="cm-label">FCF (Current)</div><div class="cm-val m-red">-$1.1B</div></div>
+          <div class="cm"><div class="cm-label">Key Contract</div><div class="cm-val m-yellow">Microsoft</div></div>
+          <div class="cm"><div class="cm-label">Geography</div><div class="cm-val m-purple">Europe</div></div>
+          <div class="cm"><div class="cm-label">Status</div><div class="cm-val"><span class="pill pill-hold">Hold</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>5-year multibillion Microsoft partnership — major revenue anchor</li>
+          <li>European sovereign cloud positioning — regulatory tailwind</li>
+          <li>FCF negative through 2028 per estimates; elevated financing risk</li>
+          <li>Strong strategic position; limited room for leverage</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Applied Digital -->
+    <div class="company-card">
+      <div class="company-header">
+        <div>
+          <div class="company-name">Applied Digital</div>
+          <div class="company-ticker">NASDAQ: APLD · Former HPC/Mining</div>
+        </div>
+        <span class="company-type-badge type-hybrid">HPC → AI Pivot</span>
+      </div>
+      <div class="company-body">
+        <p class="company-desc">U.S.-based digital infrastructure company building AI data centers from its HPC/crypto roots. Operates multiple data center campuses in the southern U.S. with a strategic focus on hyperscaler colocation and AI cloud contracts. NVIDIA-backed ecosystem member.</p>
+        <div class="company-metrics">
+          <div class="cm"><div class="cm-label">Focus</div><div class="cm-val m-blue">AI Colo</div></div>
+          <div class="cm"><div class="cm-label">Geography</div><div class="cm-val m-green">U.S. South</div></div>
+          <div class="cm"><div class="cm-label">NVIDIA</div><div class="cm-val m-yellow">Backed</div></div>
+          <div class="cm"><div class="cm-label">AI Revenue Mix</div><div class="cm-val m-purple">60–70%</div></div>
+          <div class="cm"><div class="cm-label">Model</div><div class="cm-val m-green">Colo + Cloud</div></div>
+          <div class="cm"><div class="cm-label">Status</div><div class="cm-val"><span class="pill pill-buy">Buy</span></div></div>
+        </div>
+        <ul class="company-bullets">
+          <li>Colocation model reduces customer concentration risk vs. pure neoclouds</li>
+          <li>Strategic U.S. southern locations — low-cost power regions</li>
+          <li>NVIDIA ecosystem member — competitive GPU allocation advantage</li>
+          <li>Lower capital intensity than pure GPU cloud plays</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════ 4. COMPS TABLE ══════════════════════ -->
+<section id="comps">
+  <div class="section-label">§ 04 — Competitive Landscape</div>
+  <h2>Comparable Company Analysis</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Ticker</th>
+          <th>Type</th>
+          <th>2025A/E Revenue</th>
+          <th>Rev Growth</th>
+          <th>2026E Rev Target</th>
+          <th>Power (GW)</th>
+          <th>GPU Count</th>
+          <th>Key Differentiator</th>
+          <th>Consensus</th>
+          <th>Analyst PT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-company">CoreWeave</span></td>
+          <td><span class="td-ticker">CRWV</span></td>
+          <td><span class="badge badge-blue">Neocloud</span></td>
+          <td class="up">$5.1B</td>
+          <td class="up">+170%</td>
+          <td class="up">~$8–10B</td>
+          <td>5+ GW (2030 tgt)</td>
+          <td>100K+</td>
+          <td>NVIDIA partnership, $66.8B backlog</td>
+          <td><span class="pill pill-buy">Buy</span></td>
+          <td>~$97 (Morningstar)</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">IREN</span></td>
+          <td><span class="td-ticker">IREN</span></td>
+          <td><span class="badge badge-purple">Hybrid→AI</span></td>
+          <td class="up">$501M</td>
+          <td class="up">+168%</td>
+          <td class="up">$3.4–3.7B ARR</td>
+          <td>4.5+ GW</td>
+          <td>23K→140K</td>
+          <td>Microsoft $9.7B deal, Sweetwater 1.4GW</td>
+          <td><span class="pill pill-strong-buy">Strong Buy</span></td>
+          <td>$80 med ($136 high)</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">BitDeer</span></td>
+          <td><span class="td-ticker">BTDR</span></td>
+          <td><span class="badge badge-yellow">Hybrid</span></td>
+          <td class="neutral">~$300M</td>
+          <td class="up">+~40%</td>
+          <td class="up">$2B+ ARR</td>
+          <td>3+ GW</td>
+          <td>2,096 (scaling)</td>
+          <td>Ohio 570MW, proprietary ASIC, low valuation</td>
+          <td><span class="pill pill-strong-buy">Strong Buy</span></td>
+          <td>$29.90 avg ($50 high)</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">Lambda Labs</span></td>
+          <td><span class="td-ticker">Private</span></td>
+          <td><span class="badge badge-blue">Neocloud</span></td>
+          <td class="neutral">~$500M</td>
+          <td class="up">+100%+</td>
+          <td class="up">$1B+</td>
+          <td>Multiple DCs</td>
+          <td>65K (target)</td>
+          <td>Developer UX, NVIDIA-backed, on-prem+cloud</td>
+          <td><span class="pill pill-hold">Watch</span></td>
+          <td>Private — IPO TBD</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">Nebius Group</span></td>
+          <td><span class="td-ticker">NBIS</span></td>
+          <td><span class="badge badge-blue">Neocloud</span></td>
+          <td class="neutral">~$200M</td>
+          <td class="up">Rapid</td>
+          <td class="up">$1B+</td>
+          <td>0.8–1.0 GW</td>
+          <td>Multi-DC EU</td>
+          <td>Microsoft partnership, European sovereign</td>
+          <td><span class="pill pill-hold">Hold</span></td>
+          <td>Various; FCF risk</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">Applied Digital</span></td>
+          <td><span class="td-ticker">APLD</span></td>
+          <td><span class="badge badge-purple">Hybrid</span></td>
+          <td class="neutral">~$350M</td>
+          <td class="up">+80%+</td>
+          <td class="up">$700M+</td>
+          <td>1+ GW</td>
+          <td>NVIDIA ecosystem</td>
+          <td>Colocation model, U.S. South low-cost power</td>
+          <td><span class="pill pill-buy">Buy</span></td>
+          <td>Various</td>
+        </tr>
+        <tr>
+          <td><span class="td-company">Crusoe Energy</span></td>
+          <td><span class="td-ticker">Private</span></td>
+          <td><span class="badge badge-blue">Neocloud</span></td>
+          <td class="neutral">~$200M</td>
+          <td class="up">High growth</td>
+          <td class="neutral">N/A</td>
+          <td>Flare gas DCs</td>
+          <td>H100/B200</td>
+          <td>Stranded/flare gas energy moat, low-cost power</td>
+          <td><span class="pill pill-hold">Watch</span></td>
+          <td>Private</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ 5. VALUATION ══════════════════════ -->
+<section id="valuation">
+  <div class="section-label">§ 05 — Valuation Framework</div>
+  <h2>Sector Valuation Context</h2>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="card">
+      <h3>Trading Multiples Comparison</h3>
+      <br/>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company / Segment</th>
+              <th>EV/Rev (NTM)</th>
+              <th>EV/EBITDA</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody class="val-row">
+            <tr>
+              <td>CoreWeave (CRWV)</td>
+              <td class="up">12–15×</td>
+              <td class="neutral">Pre-profitability</td>
+              <td class="neutral">Premium for backlog/NVIDIA relationship</td>
+            </tr>
+            <tr>
+              <td>IREN (IREN)</td>
+              <td class="up">8–10×</td>
+              <td class="up">Improving rapidly</td>
+              <td class="neutral">Discount to pure cloud; miner overhang</td>
+            </tr>
+            <tr>
+              <td>BitDeer (BTDR)</td>
+              <td class="up">4.3×</td>
+              <td class="neutral">Pre-AI revenue</td>
+              <td class="up">50%+ discount to peers — largest gap</td>
+            </tr>
+            <tr>
+              <td>Neocloud peer avg</td>
+              <td class="neutral">8.6×</td>
+              <td class="neutral">Varies</td>
+              <td class="neutral">Benchmark reference multiple</td>
+            </tr>
+            <tr>
+              <td>Hyperscalers (AWS/Azure)</td>
+              <td class="neutral">5–8×</td>
+              <td class="neutral">25–35×</td>
+              <td class="neutral">Mature + profitable; dividend payers</td>
+            </tr>
+            <tr>
+              <td>Pure Bitcoin Miners</td>
+              <td class="down">1.5–3×</td>
+              <td class="down">Cyclical</td>
+              <td class="down">Bitcoin-correlated; no AI premium</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>BTDR Discount to Peers — Biggest Relative Value</h3>
+      <br/>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">CoreWeave</div>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:88%">12–15× EV/Rev</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">IREN</div>
+          <div class="bar-track"><div class="bar-fill bar-purple" style="width:65%">8–10× EV/Rev</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Peer Average</div>
+          <div class="bar-track"><div class="bar-fill bar-yellow" style="width:60%">8.6× EV/Rev</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">BitDeer</div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:32%">4.3× EV/Rev</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Pure Miners</div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:18%">1.5–3× EV/Rev</div></div>
+        </div>
+      </div>
+      <hr/>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7;">BitDeer trades at a 50%+ discount to its neocloud peers. Benchmark's $38 PT applies 7× EV/Revenue to FY26E $1.07B revenue. Catalysts: Ohio power availability Q3 2026, AI revenue ramp, ASIC chip resolution.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="m-label">CoreWeave 2025 Revenue</div>
+      <div class="m-value m-blue">$5.1B</div>
+      <div class="m-sub">+170% YoY | $66.8B backlog</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">IREN 2026E AI ARR Target</div>
+      <div class="m-value m-green">$3.4–3.7B</div>
+      <div class="m-sub">$2.3B already under contract</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">BitDeer 2026E AI ARR Target</div>
+      <div class="m-value m-yellow">$2.0B+</div>
+      <div class="m-sub">At $38 Benchmark PT = $1.07B rev, 7× EV/Rev</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 6. KEY TRENDS ══════════════════════ -->
+<section id="trends">
+  <div class="section-label">§ 06 — Key Trends &amp; Drivers</div>
+  <h2>Secular Tailwinds &amp; Disruption Vectors</h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="trend-list">
+        <div class="trend-item">
+          <div class="trend-icon">🤖</div>
+          <div>
+            <div class="trend-title">AI Inference Workload Explosion</div>
+            <div class="trend-desc">Training currently dominates GPUaaS revenue, but inference will represent 80% of neocloud market by 2030. Every deployed LLM requires sustained inference capacity — a recurring revenue flywheel fundamentally different from one-time model training.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">⚡</div>
+          <div>
+            <div class="trend-title">Power Scarcity as Strategic Moat</div>
+            <div class="trend-desc">Data center energy consumption projected to grow from 131 TWh (2026) to 250 TWh (2030). Grid-connected power at scale is a multi-year lead time asset. Miners with existing PPAs have a 2–4 year deployment advantage over greenfield developers.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">🏗️</div>
+          <div>
+            <div class="trend-title">Hyperscaler CapEx Overflow</div>
+            <div class="trend-desc">Microsoft, Google, Amazon, and Meta committed $380B+ in AI infrastructure spend in 2025 — up 60%+ YoY. They literally cannot build fast enough. Neoclouds and converting miners are the relief valve, capturing overflow demand on 3–7 year contracted terms.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">🌍</div>
+          <div>
+            <div class="trend-title">Sovereign Cloud &amp; Regulatory Tailwinds</div>
+            <div class="trend-desc">EU AI Act and global data sovereignty mandates are creating durable demand for non-hyperscaler compute. Neoclouds with European or regional footprints (Nebius, BitDeer Norway) benefit from compliance-driven deployment requirements.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="trend-list">
+        <div class="trend-item">
+          <div class="trend-icon">📉</div>
+          <div>
+            <div class="trend-title">GPU Pricing Commoditization</div>
+            <div class="trend-desc">H100 spot rates have declined 60–75% from peak. AWS cut H100 instance prices 45% mid-2025. Companies without long-term fixed-price contracts face significant margin pressure as supply improves. Software differentiation becomes existential.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">🔮</div>
+          <div>
+            <div class="trend-title">Blackwell &amp; Next-Gen Hardware Cycle</div>
+            <div class="trend-desc">NVIDIA's B200 and GB300 are entering broad deployment in 2026. The GPU generation refresh cycle creates both opportunity (higher-margin newer hardware) and risk (accelerating depreciation on H100 fleets). Providers with locked-in multi-year contracts at H100 rates may face renegotiation pressure.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">🔗</div>
+          <div>
+            <div class="trend-title">Vertical Integration Race</div>
+            <div class="trend-desc">Pure GPU brokers face commoditization. Winners are moving up the stack: acquiring AI startups, building software layers, offering managed training services. CoreWeave's software acquisitions, Lambda's developer platform, and BitDeer's ASIC chip represent different defensive strategies.</div>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-icon">📊</div>
+          <div>
+            <div class="trend-title">Sector Consolidation Wave</div>
+            <div class="trend-desc">By 2027, ~80% of GPU market share will be concentrated in fewer than 40 providers. The ~200 active neoclouds of 2026 will consolidate rapidly. Winners need: continuous capital access, multi-region scale, and enterprise go-to-market. M&amp;A activity to accelerate H2 2026–2027.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 7. RISKS ══════════════════════ -->
+<section id="risks">
+  <div class="section-label">§ 07 — Risk Matrix</div>
+  <h2>Key Risks &amp; Mitigants</h2>
+
+  <div class="risk-grid">
+    <div class="risk-item risk-high">
+      <div class="risk-title">🔴 Customer Concentration Risk</div>
+      <div class="risk-desc">CoreWeave: Microsoft = 65–67% of revenue. CoreWeave top-3 suppliers = 76% of purchases. IREN: Microsoft anchors $9.7B contract. Single counterparty failure or non-renewal could be catastrophic. Mitigant: long-term take-or-pay contracts, but renewal risk remains post-term.</div>
+    </div>
+    <div class="risk-item risk-high">
+      <div class="risk-title">🔴 Capital Intensity &amp; Debt Overhang</div>
+      <div class="risk-desc">CoreWeave debt-to-equity exceeds 7×; interest expense tripled YoY to $311M; $34B in off-balance-sheet leases. CapEx may exceed $30B in 2026. IREN needs $3.5B in CapEx; ATM filing up to $6B. Refinancing risk if AI demand growth disappoints. GPU depreciation adds P&L volatility.</div>
+    </div>
+    <div class="risk-item risk-high">
+      <div class="risk-title">🔴 Hyperscaler Competitive Response</div>
+      <div class="risk-desc">AWS cut H100 prices 45% in mid-2025. Google, Microsoft, and Amazon are building custom AI chips (TPU, Trainium, Maia) that could eliminate the neocloud cost advantage. Hyperscalers have brand, ecosystem, and balance sheet advantages. Neocloud survival requires moving up the stack.</div>
+    </div>
+    <div class="risk-item risk-med">
+      <div class="risk-title">🟡 GPU Commoditization &amp; Pricing Pressure</div>
+      <div class="risk-desc">H100 rental rates down 60–75% from peak. Post-depreciation gross margins of 14–16% leave minimal error margin. Providers without software differentiation or fixed-price long-term contracts face severe margin compression as supply improves in 2026–2027.</div>
+    </div>
+    <div class="risk-item risk-med">
+      <div class="risk-title">🟡 Bitcoin Price Volatility (Hybrid Names)</div>
+      <div class="risk-desc">For IREN and BitDeer: Bitcoin mining still contributes meaningful cash flow used to fund AI CapEx. A sustained BTC price decline reduces internal funding capacity and may force additional equity dilution. IREN's Q2 FY26 revenue miss was directly caused by BTC price decline.</div>
+    </div>
+    <div class="risk-item risk-med">
+      <div class="risk-title">🟡 Execution Risk on AI Pivots</div>
+      <div class="risk-desc">Converting a Bitcoin mining data center to an AI data center requires significant engineering, procurement, and construction work. BitDeer's ASIC chip delay already rattled investors. IREN's 23K→140K GPU target in under 2 years is aggressive. Construction delays or GPU supply constraints could push revenue timelines.</div>
+    </div>
+    <div class="risk-item risk-med">
+      <div class="risk-title">🟡 NVIDIA Dependency Risk</div>
+      <div class="risk-desc">The entire sector depends on NVIDIA GPU allocation. Providers with direct NVIDIA investment (CoreWeave, Lambda, IREN) receive priority access. Those without preferred status face uncertainty. Any NVIDIA supply disruption, export restriction, or allocation policy shift cascades across the sector.</div>
+    </div>
+    <div class="risk-item risk-low">
+      <div class="risk-title">🟢 Power &amp; Grid Infrastructure Risk</div>
+      <div class="risk-desc">Data center energy demand growing from 131 TWh to 250 TWh by 2030. Utility interconnection queues in key markets (Texas, Virginia, Ohio) are multi-year. Positive: miners with existing grid connections have a durable moat. Risk: IREN's Sweetwater 1.4 GW is a single-site concentration risk.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 8. MARKET PREDICTIONS ══════════════════════ -->
+<section id="outlook">
+  <div class="section-label">§ 08 — Market Predictions</div>
+  <h2>2026–2028 Outlook &amp; Scenario Analysis</h2>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="prediction-card">
+      <div class="pred-scenario pred-bull">Bull Case</div>
+      <div class="pred-title">The AI Infrastructure Supercycle Continues</div>
+      <div class="pred-prob m-green">40%</div>
+      <ul class="pred-points" style="color:var(--muted);">
+        <li style="color:#34d399;">Hyperscaler AI CapEx maintains 40–60% YoY growth through 2027</li>
+        <li style="color:#34d399;">Neocloud market reaches $100B+ by 2028 (ahead of consensus)</li>
+        <li style="color:#34d399;">IREN achieves $3.7B ARR end-2026; stock re-rates to $100+</li>
+        <li style="color:#34d399;">BitDeer closes valuation gap: re-rates from 4.3× to 7–8× EV/Rev</li>
+        <li style="color:#34d399;">CoreWeave CRWV returns to $140–160 on backlog conversion</li>
+        <li style="color:#34d399;">M&amp;A wave consolidates sector; acquirers pay 10–15× for scale assets</li>
+      </ul>
+    </div>
+    <div class="prediction-card">
+      <div class="pred-scenario pred-base">Base Case</div>
+      <div class="pred-title">Steady Growth with Margin Normalization</div>
+      <div class="pred-prob m-blue">45%</div>
+      <ul class="pred-points" style="color:var(--muted);">
+        <li style="color:#60a5fa;">Neocloud market reaches $60–75B by 2028 (in-line with consensus)</li>
+        <li style="color:#60a5fa;">GPU pricing stabilizes; margins compress 200–300 bps from 2025 levels</li>
+        <li style="color:#60a5fa;">IREN $2.5–3.0B ARR; execution delays partially offset demand</li>
+        <li style="color:#60a5fa;">BitDeer Ohio online Q3 2026; ramp takes 12–18 months to fill</li>
+        <li style="color:#60a5fa;">Sector consolidates to 40–50 meaningful players by 2027</li>
+        <li style="color:#60a5fa;">CoreWeave trades $80–120; hyperscaler competition caps multiple</li>
+      </ul>
+    </div>
+    <div class="prediction-card">
+      <div class="pred-scenario pred-bear">Bear Case</div>
+      <div class="pred-title">AI Demand Disappointment + Debt Crunch</div>
+      <div class="pred-prob m-red">15%</div>
+      <ul class="pred-points" style="color:var(--muted);">
+        <li style="color:#f87171;">Enterprise AI adoption slower than modeled; utilization rates disappoint</li>
+        <li style="color:#f87171;">DeepSeek-style efficiency breakthroughs reduce GPU demand intensity</li>
+        <li style="color:#f87171;">CoreWeave debt refinancing stress; backlog customers renegotiate</li>
+        <li style="color:#f87171;">IREN forced dilutive equity raises; BTC price crash reduces funding</li>
+        <li style="color:#f87171;">GPU commoditization accelerates; sector-wide margin collapse</li>
+        <li style="color:#f87171;">Hyperscalers sweep back workloads with custom silicon + price cuts</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Top Conviction Calls (Base + Bull)</h3>
+      <br/>
+      <div class="trend-list">
+        <div class="trend-item" style="border-color:rgba(16,185,129,.3);">
+          <div class="trend-icon">🥇</div>
+          <div>
+            <div class="trend-title">IREN — Highest Conviction Long</div>
+            <div class="trend-desc">Best execution in miner-to-AI category. $9.7B Microsoft contract provides 3–5 year revenue visibility. 4.5 GW power position is a structural moat. Roth PT $82, Bernstein $75. Key risk: dilution from ATM program. Target: $75–100 range.</div>
+          </div>
+        </div>
+        <div class="trend-item" style="border-color:rgba(59,130,246,.3);">
+          <div class="trend-icon">🥈</div>
+          <div>
+            <div class="trend-title">BitDeer — Highest Relative Value</div>
+            <div class="trend-desc">Trading at 50%+ discount to peers at 4.3× EV/Rev vs. 8.6× sector average. Ohio 570 MW, Norway conversion, ASIC chip (optionality). Benchmark $38 PT. Sold BTC treasury — full commitment to AI. Catalyst-rich: Ohio power confirmation, AI revenue ramp. Target: $25–40.</div>
+          </div>
+        </div>
+        <div class="trend-item" style="border-color:rgba(245,158,11,.3);">
+          <div class="trend-icon">🥉</div>
+          <div>
+            <div class="trend-title">CoreWeave — Quality Premium, Monitor Debt</div>
+            <div class="trend-desc">Market leader with $66.8B backlog and NVIDIA relationship. Morningstar fair value $97. But 7× debt/equity, $30B+ CapEx in 2026, and Microsoft concentration warrant caution on position sizing. Best-in-class, but fully valued at current levels.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Key Catalysts to Monitor — H1/H2 2026</h3>
+      <br/>
+      <div class="trend-list">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#f59e0b;font-weight:700;font-size:13px;flex-shrink:0;width:80px;">Q2 2026</div>
+          <div style="font-size:13px;color:var(--muted);">IREN Sweetwater 1.4 GW energization (April); BitDeer Ohio power confirmation; CoreWeave Q1 2026 earnings &amp; backlog update</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#60a5fa;font-weight:700;font-size:13px;flex-shrink:0;width:80px;">Q3 2026</div>
+          <div style="font-size:13px;color:var(--muted);">BitDeer Ohio AI data center goes live; IREN 100K+ GPU milestone; Lambda Labs potential IPO filing; first Nebius Microsoft revenue recognition</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#34d399;font-weight:700;font-size:13px;flex-shrink:0;width:80px;">Q4 2026</div>
+          <div style="font-size:13px;color:var(--muted);">IREN $3.4B ARR target validation; BitDeer 200 MW AI IT load target; CoreWeave $30B CapEx financing close; sector-wide GPU pricing data for 2027 forecasts</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="color:#a78bfa;font-weight:700;font-size:13px;flex-shrink:0;width:80px;">Ongoing</div>
+          <div style="font-size:13px;color:var(--muted);">NVIDIA GPU allocation decisions; hyperscaler CapEx guidance; Bitcoin price impact on hybrid miner cash flows; M&amp;A activity in sector consolidation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTMENT DEBATE -->
+  <div style="margin-top:24px;" class="card">
+    <h3>The Key Debate: Can Neoclouds / Converting Miners Escape the Commodity Trap?</h3>
+    <br/>
+    <div class="grid-2">
+      <div>
+        <div style="color:#34d399;font-weight:700;font-size:13px;margin-bottom:10px;">🐂 Bull: Infrastructure Moats Are Real</div>
+        <ul class="company-bullets">
+          <li>Multi-GW power contracts are non-replicable on 2–4 year timelines</li>
+          <li>NVIDIA preferred partnerships create durable hardware allocation advantage</li>
+          <li>10-year contract backlogs (CoreWeave $66.8B) provide earnings visibility rivals can't match</li>
+          <li>Hyperscalers' own CapEx demand exceeds their build capacity — neoclouds are structurally needed</li>
+          <li>Inference workload growth (80% of market by 2030) expands the pie dramatically</li>
+          <li>Converting miners have 25× revenue/MW improvement opportunity — massive capital efficiency</li>
+        </ul>
+      </div>
+      <div>
+        <div style="color:#f87171;font-weight:700;font-size:13px;margin-bottom:10px;">🐻 Bear: GPU Brokers in a Commoditizing Market</div>
+        <ul class="company-bullets">
+          <li>H100 spot prices down 60–75%; AWS already cut rates 45% — commoditization accelerating</li>
+          <li>Post-depreciation gross margins of 14–16% are razor thin; no buffer for execution mistakes</li>
+          <li>Customer concentration risk: one Microsoft contract loss could be existential for IREN</li>
+          <li>Hyperscalers building custom silicon (TPU, Trainium, Maia) could structurally reduce GPU demand</li>
+          <li>Debt loads unsustainable if AI demand disappoints: CoreWeave 7× D/E, $30B+ CapEx in 2026</li>
+          <li>DeepSeek demonstrated efficiency can compress compute demand — model efficiency a persistent risk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DISCLAIMER ══════════════════════ -->
+<div class="disclaimer">
+  <strong>Research Disclaimer:</strong> This sector overview is prepared for informational and analytical purposes only and does not constitute investment advice, a solicitation, or an offer to buy or sell any securities. All financial data, market sizing estimates, and analyst price targets sourced from publicly available materials including company filings, Mordor Intelligence, ABI Research, VanEck, Bernstein, Roth Capital, Goldman Sachs, Cantor Fitzgerald, Benchmark, Morningstar, McKinsey, and media reports as of March 2026. Market data may be stale by the time of reading — always verify with current sources. Past performance is not indicative of future results. The author may hold positions in securities discussed. <strong>Not financial advice. Do your own research.</strong>
+  <br/><br/>
+  <strong>Sources:</strong>
+  Mordor Intelligence Neocloud Market Report ·
+  ABI Research "State of Neocloud 2026" ·
+  CoinDesk Bitcoin Mining 2025 Year-in-Review ·
+  IREN Investor Relations / Q1 FY26 Results ·
+  Bitdeer IR / February 2026 Operations Update ·
+  CoreWeave S-1 / Post-IPO Filings ·
+  McKinsey "Evolution of Neoclouds" ·
+  VanEck Bitcoin Miner AI Opportunity Analysis ·
+  Stansberry Research / Sacra / Kerrisdale Capital CoreWeave Analysis ·
+  Vultr "Great Neocloud Consolidation 2026" ·
+  Silicon Data GPU Pricing Trends 2026
+</div>
+
+</div><!-- end container -->
+
+<script>
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.metric-card, .company-card, .prediction-card, .risk-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
