@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AVGO Earnings Analysis & Stock Outlook | Research Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: #1e2d47;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.7; }
+
+    /* ── HEADER ── */
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1a1040 40%, #0c2340 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 40px 40px;
+    }
+    .breadcrumb { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+    .breadcrumb a { color: #60a5fa; text-decoration: none; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; }
+    .company-block {}
+    .ticker-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(59,130,246,.15); border: 1px solid #1d4ed8; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #60a5fa; letter-spacing: .06em; margin-bottom: 12px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+    h1 { font-size: 32px; font-weight: 800; color: #f1f5f9; line-height: 1.25; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .rating-box { background: rgba(16,185,129,.12); border: 1.5px solid #059669; border-radius: 10px; padding: 16px 24px; text-align: center; min-width: 160px; }
+    .rating-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .rating-value { font-size: 26px; font-weight: 800; color: #34d399; }
+    .rating-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .header-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 14px; margin-top: 24px; }
+    .kpi { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .kpi-label { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+    .kpi-delta { font-size: 11px; font-weight: 600; margin-top: 2px; }
+    .up { color: #34d399; } .dn { color: #f87171; } .neu { color: #fbbf24; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 48px 40px 80px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+    @media(max-width:900px){ .two-col,.three-col{ grid-template-columns:1fr; } .report-header{ padding:32px 20px; } .container{ padding:32px 20px 60px; } h1{font-size:24px;} }
+
+    /* ── SECTIONS ── */
+    .section { margin-bottom: 48px; }
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .section-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .section-title { font-size: 18px; font-weight: 700; color: #f1f5f9; }
+    .section-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface2); padding: 2px 8px; border-radius: 4px; }
+
+    /* ── CARD ── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .card h3 { font-size: 14px; font-weight: 700; color: #f1f5f9; margin-bottom: 14px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* ── CHART CARD ── */
+    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .chart-title { font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+    .chart-sub { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+    .chart-wrap { position: relative; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th { background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(30,45,71,.5); color: var(--text); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(59,130,246,.04); }
+    .td-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .td-bold { font-weight: 700; color: #f1f5f9; }
+    .td-green { color: #34d399; font-weight: 600; }
+    .td-red { color: #f87171; font-weight: 600; }
+    .td-yellow { color: #fbbf24; font-weight: 600; }
+    .td-blue { color: #60a5fa; font-weight: 600; }
+
+    /* ── BEAT / MISS INDICATOR ── */
+    .beat { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; background: rgba(16,185,129,.15); color: #34d399; border: 1px solid #065f46; }
+    .miss { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; background: rgba(239,68,68,.15); color: #f87171; border: 1px solid #7f1d1d; }
+    .inline { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; background: rgba(245,158,11,.15); color: #fbbf24; border: 1px solid #92400e; }
+
+    /* ── SCENARIO CARDS ── */
+    .scenario-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    @media(max-width:900px){ .scenario-grid{grid-template-columns:1fr;} .header-kpis{grid-template-columns:repeat(2,1fr);} }
+    .scenario-card { border-radius: 12px; padding: 22px; border: 1.5px solid; }
+    .sc-bull { background: rgba(16,185,129,.06); border-color: #065f46; }
+    .sc-base { background: rgba(59,130,246,.06); border-color: #1d4ed8; }
+    .sc-bear { background: rgba(239,68,68,.06); border-color: #7f1d1d; }
+    .sc-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+    .sc-bull .sc-label { color: #34d399; }
+    .sc-base .sc-label { color: #60a5fa; }
+    .sc-bear .sc-label { color: #f87171; }
+    .sc-title { font-size: 16px; font-weight: 800; color: #f1f5f9; margin-bottom: 14px; }
+    .sc-price { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+    .sc-bull .sc-price { color: #34d399; }
+    .sc-base .sc-price { color: #60a5fa; }
+    .sc-bear .sc-price { color: #f87171; }
+    .sc-range { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .sc-item { font-size: 12px; color: var(--muted); line-height: 1.9; padding-left: 14px; position: relative; }
+    .sc-item::before { content: '›'; position: absolute; left: 0; }
+    .sc-upside { font-size: 12px; font-weight: 700; margin-top: 14px; padding: 6px 10px; border-radius: 6px; display: inline-block; }
+    .sc-bull .sc-upside { background: rgba(16,185,129,.15); color: #34d399; }
+    .sc-base .sc-upside { background: rgba(59,130,246,.15); color: #60a5fa; }
+    .sc-bear .sc-upside { background: rgba(239,68,68,.15); color: #f87171; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight { background: rgba(59,130,246,.07); border: 1px solid #1d4ed8; border-left: 3px solid #3b82f6; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: #93c5fd; line-height: 1.7; }
+    .highlight strong { color: #bfdbfe; }
+
+    .warn-box { background: rgba(245,158,11,.07); border: 1px solid #92400e; border-left: 3px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: #fde68a; line-height: 1.7; }
+
+    /* ── TAG PILLS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tag { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; border: 1px solid; }
+    .tag-blue  { color: #60a5fa; border-color: #1d4ed8; background: rgba(59,130,246,.1); }
+    .tag-green { color: #34d399; border-color: #065f46; background: rgba(16,185,129,.1); }
+    .tag-yellow{ color: #fbbf24; border-color: #92400e; background: rgba(245,158,11,.1); }
+    .tag-red   { color: #f87171; border-color: #7f1d1d; background: rgba(239,68,68,.1); }
+    .tag-cyan  { color: #67e8f9; border-color: #0e7490; background: rgba(6,182,212,.1); }
+
+    /* ── CUSTOMER LOGOS GRID ── */
+    .customer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .cust-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .cust-name { font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+    .cust-chip { font-size: 11px; color: #60a5fa; font-weight: 600; margin-bottom: 4px; }
+    .cust-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+    /* ── TIMELINE ── */
+    .timeline { border-left: 2px solid var(--border); padding-left: 24px; }
+    .tl-item { position: relative; margin-bottom: 20px; }
+    .tl-item::before { content: ''; position: absolute; left: -29px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+    .tl-date { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+    .tl-title { font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 3px; }
+    .tl-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+    /* ── SOURCES ── */
+    .sources { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-top: 48px; }
+    .sources h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .sources ul { list-style: none; padding: 0; }
+    .sources li { font-size: 11px; color: var(--muted); padding: 3px 0; padding-left: 14px; position: relative; }
+    .sources li::before { content: '↗'; position: absolute; left: 0; color: var(--accent); }
+    .sources a { color: #60a5fa; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer { font-size: 11px; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-top: 24px; line-height: 1.7; }
+
+    footer { text-align: center; padding: 24px 40px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<div class="report-header">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="breadcrumb">
+      <a href="../">Research Hub</a> › Earnings Analysis › AVGO
+    </div>
+    <div class="header-top">
+      <div class="company-block">
+        <div class="ticker-badge"><div class="live-dot"></div> NASDAQ: AVGO</div>
+        <h1>Broadcom Inc. — Earnings Update<br>& AI Infrastructure Outlook</h1>
+        <div class="subtitle">Q1 FY2026 Results · 5-Year Revenue Projections · Stock Scenario Analysis · March 2026</div>
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag tag-blue">Q1 FY2026 Beat</span>
+          <span class="tag tag-green">AI Revenue +106% YoY</span>
+          <span class="tag tag-cyan">$100B+ Target 2027</span>
+          <span class="tag tag-yellow">XPU Custom Silicon</span>
+          <span class="tag tag-green">Strong Buy Consensus</span>
+        </div>
+      </div>
+      <div class="rating-box">
+        <div class="rating-label">Analyst Rating</div>
+        <div class="rating-value">BUY</div>
+        <div class="rating-sub">Consensus Price Target</div>
+        <div style="font-size:18px;font-weight:700;color:#f1f5f9;margin-top:4px;">$431</div>
+        <div style="font-size:11px;color:#34d399;margin-top:2px;">+38% upside</div>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="header-kpis">
+      <div class="kpi">
+        <div class="kpi-label">Q1 FY2026 Revenue</div>
+        <div class="kpi-value">$19.3B</div>
+        <div class="kpi-delta up">↑ +29% YoY &nbsp;<span class="beat">BEAT</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Q1 AI Revenue</div>
+        <div class="kpi-value">$8.4B</div>
+        <div class="kpi-delta up">↑ +106% YoY</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Non-GAAP EPS</div>
+        <div class="kpi-value">$2.05</div>
+        <div class="kpi-delta up">↑ Beat est. $1.88 &nbsp;<span class="beat">+9%</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Adj. EBITDA Margin</div>
+        <div class="kpi-value">68%</div>
+        <div class="kpi-delta up">↑ +30% YoY ($13.1B)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Free Cash Flow</div>
+        <div class="kpi-value">$8.0B</div>
+        <div class="kpi-delta neu">41% FCF/Revenue</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Q2 FY26 Guidance</div>
+        <div class="kpi-value">$22.0B</div>
+        <div class="kpi-delta up">↑ +47% YoY vs est. $20.4B</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ BODY ══════════════════════ -->
+<div class="container">
+
+  <!-- ─── SECTION 1: BEAT/MISS ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Q1 FY2026 Earnings Summary — Broad-Based Beat</div>
+      <div class="section-tag">March 4, 2026</div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Beat/Miss Analysis</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="td-num">Actual</th>
+                <th class="td-num">Consensus Est.</th>
+                <th class="td-num">Variance</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-bold">Total Revenue</td>
+                <td class="td-num">$19.30B</td>
+                <td class="td-num">$19.14B</td>
+                <td class="td-num td-green">+$160M</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Semiconductor Rev.</td>
+                <td class="td-num">$12.50B</td>
+                <td class="td-num">~$12.1B</td>
+                <td class="td-num td-green">+3.3%</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">AI Revenue</td>
+                <td class="td-num">$8.40B</td>
+                <td class="td-num">~$7.8B</td>
+                <td class="td-num td-green">+7.7%</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Infra. Software Rev.</td>
+                <td class="td-num">$6.80B</td>
+                <td class="td-num">~$7.0B</td>
+                <td class="td-num td-red">−2.9%</td>
+                <td><span class="miss">MISS</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Non-GAAP EPS</td>
+                <td class="td-num">$2.05</td>
+                <td class="td-num">$1.88</td>
+                <td class="td-num td-green">+9.0%</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Adj. EBITDA Margin</td>
+                <td class="td-num">68%</td>
+                <td class="td-num">66%</td>
+                <td class="td-num td-green">+200bps</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Free Cash Flow</td>
+                <td class="td-num">$8.0B</td>
+                <td class="td-num">~$7.5B</td>
+                <td class="td-num td-green">+6.7%</td>
+                <td><span class="beat">BEAT</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;font-size:11px;color:var(--muted);">Source: <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-first-quarter-fiscal-year-2026-financial" style="color:#60a5fa;">Broadcom Q1 FY2026 Earnings Release, March 4, 2026</a> · Consensus: Bloomberg/FactSet as of March 4, 2026</p>
+      </div>
+
+      <div class="card">
+        <h3>Q2 FY2026 Forward Guidance vs. Street</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="td-num">Guidance</th>
+                <th class="td-num">Street Est.</th>
+                <th class="td-num">Upside</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-bold">Total Revenue</td>
+                <td class="td-num td-blue">$22.0B</td>
+                <td class="td-num">$20.4B</td>
+                <td class="td-num td-green">+$1.6B</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Semi. Revenue</td>
+                <td class="td-num td-blue">~$14.8B</td>
+                <td class="td-num">~$13.5B</td>
+                <td class="td-num td-green">+$1.3B</td>
+              </tr>
+              <tr>
+                <td class="td-bold">AI Semi. Revenue</td>
+                <td class="td-num td-blue">~$10.7B</td>
+                <td class="td-num">~$8.9B</td>
+                <td class="td-num td-green">+$1.8B</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Infra. Software</td>
+                <td class="td-num td-blue">~$7.2B</td>
+                <td class="td-num">~$7.3B</td>
+                <td class="td-num td-red">−$0.1B</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Adj. EBITDA Margin</td>
+                <td class="td-num td-blue">~68%</td>
+                <td class="td-num">66%</td>
+                <td class="td-num td-green">+200bps</td>
+              </tr>
+              <tr>
+                <td class="td-bold">YoY Revenue Growth</td>
+                <td class="td-num td-green">+47%</td>
+                <td class="td-num">+37%</td>
+                <td class="td-num td-green">+10pp</td>
+              </tr>
+              <tr>
+                <td class="td-bold">AI YoY Growth</td>
+                <td class="td-num td-green">~+140%</td>
+                <td class="td-num">—</td>
+                <td class="td-num">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="highlight" style="margin-top:14px;">
+          <strong>Key Takeaway:</strong> Q2 guidance reset street expectations by ~$1.6B. At $22B quarterly run-rate, AVGO is tracking toward a ~$87–90B FY2026 annual revenue figure — well above the ~$75B consensus from 6 months ago.
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Chart -->
+    <div class="chart-card">
+      <div class="chart-title">Quarterly Revenue Progression — Semiconductor vs. Infrastructure Software</div>
+      <div class="chart-sub">$ Billions &nbsp;·&nbsp; Q1 FY2024 through Q2 FY2026 (guided)</div>
+      <div class="chart-wrap" style="height:260px;">
+        <canvas id="quarterlyRevChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 2: AI REVENUE DEEP DIVE ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">AI Revenue Deep Dive — The Core Growth Engine</div>
+      <div class="section-tag">XPU + Networking</div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-title">AI Revenue Trajectory</div>
+        <div class="chart-sub">$ Billions per Quarter — Actual vs. Guided</div>
+        <div class="chart-wrap" style="height:240px;">
+          <canvas id="aiRevenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>What Drives AI Revenue?</h3>
+        <p>Broadcom's AI revenue has two components: <strong style="color:#60a5fa;">custom AI accelerators (XPUs)</strong> and <strong style="color:#06b6d4;">AI networking (Ethernet switches, DSPs)</strong>. Together they form a vertically integrated AI infrastructure stack that hyperscalers increasingly prefer over Nvidia's merchant GPU solutions.</p>
+        <p><strong style="color:#f1f5f9;">Why XPUs over GPUs?</strong> General-purpose GPUs are optimized for dense matrix multiplication. XPUs can be tailored to specific workloads — MoE inference, prefilling, decoding — delivering lower cost per token and dramatically better power efficiency. At scale (gigawatt-class deployments), even modest efficiency gains translate to billions in savings annually.</p>
+        <p><strong style="color:#f1f5f9;">Broadcom's moat:</strong> 10+ years of XPU co-design experience starting with Google's TPU in 2014. Hock Tan's team has built deep integration at the transistor-to-package level — a skill that cannot be replicated quickly by competitors.</p>
+        <div class="tags">
+          <span class="tag tag-blue">Custom XPU</span>
+          <span class="tag tag-cyan">Ethernet Networking</span>
+          <span class="tag tag-green">TSMC 3nm / 2nm</span>
+          <span class="tag tag-yellow">10+ Year IP Moat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Six Customers -->
+    <div class="card" style="margin-bottom:24px;">
+      <h3>Six Key XPU Customers — Confirmed by Hock Tan on Q1 FY2026 Earnings Call</h3>
+      <div class="customer-grid" style="margin-top:12px;">
+        <div class="cust-card">
+          <div class="cust-name">Google / Alphabet</div>
+          <div class="cust-chip">TPU (v6 Trillium+)</div>
+          <div class="cust-desc">Broadcom's first XPU partner since 2014. Google's TPU program is the blueprint for the entire custom silicon industry. Next-gen demand accelerating in 2027.</div>
+        </div>
+        <div class="cust-card">
+          <div class="cust-name">Meta Platforms</div>
+          <div class="cust-chip">MTIA (Meta Training & Inference Accelerator)</div>
+          <div class="cust-desc">Despite analyst skepticism, Hock Tan confirmed "MTIA roadmap is alive and well." Meta's $60B+ capex plan for 2025 includes significant custom silicon spend.</div>
+        </div>
+        <div class="cust-card">
+          <div class="cust-name">Anthropic</div>
+          <div class="cust-chip">Custom TPU (via Google/Broadcom)</div>
+          <div class="cust-desc">1 GW of TPU compute targeted for 2026, expanding to <strong style="color:#34d399;">3 GW in 2027</strong>. Among the fastest-growing customers in Broadcom's portfolio.</div>
+        </div>
+        <div class="cust-card">
+          <div class="cust-name">OpenAI</div>
+          <div class="cust-chip">"Titan" XPU</div>
+          <div class="cust-desc">Strategic deal announced Oct 2025 for <strong style="color:#34d399;">10 GW total deployment</strong>. First chip ships H2 2026. Mizuho estimates deal value $150–200B over multiple years.</div>
+        </div>
+        <div class="cust-card">
+          <div class="cust-name">ByteDance</div>
+          <div class="cust-chip">Custom AI Accelerator</div>
+          <div class="cust-desc">Confirmed as customer Q3 FY2025. Given ByteDance's massive inference demands and US chip export restrictions, custom silicon via Broadcom is strategic imperative.</div>
+        </div>
+        <div class="cust-card">
+          <div class="cust-name">Fujitsu (probable 6th)</div>
+          <div class="cust-chip">Enterprise AI Chip</div>
+          <div class="cust-desc">Hock Tan has confirmed 6 customers. Fujitsu is widely cited as the likely sixth given existing Broadcom partnerships and Japan's national AI compute initiatives.</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:11px;color:var(--muted);">Source: <a href="https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript/" style="color:#60a5fa;">AVGO Q1 FY2026 Earnings Call Transcript, March 4, 2026</a></p>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 3: $100B ASSESSMENT ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Is Hock Tan's $100B AI Revenue Target for 2027 Realistic?</div>
+      <div class="section-tag">Critical Analysis</div>
+    </div>
+
+    <div class="highlight">
+      <strong>"We have line of sight to achieve AI revenue from chips — just chips — in excess of $100 billion in 2027. In fact, significantly in excess of $100 billion."</strong><br>
+      — Hock Tan, CEO Broadcom, Q1 FY2026 Earnings Call, March 4, 2026
+    </div>
+
+    <div class="two-col" style="margin-top:24px;">
+      <div class="card">
+        <h3>The Bull Case: $100B Is Conservative</h3>
+        <p>Working from the bottom up, the math is more compelling than it appears on the surface:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Customer / Source</th><th class="td-num">Est. 2027 AI Rev.</th><th>Basis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Google TPU (next-gen)</td><td class="td-num td-green">$28–35B</td><td>Largest customer; accelerating demand</td></tr>
+              <tr><td>OpenAI Titan XPU</td><td class="td-num td-green">$15–25B</td><td>1GW+ delivery in 2027; $10B+ order confirmed</td></tr>
+              <tr><td>Meta MTIA</td><td class="td-num td-green">$10–15B</td><td>$65B capex; MTIA roadmap "alive and well"</td></tr>
+              <tr><td>Anthropic (3GW)</td><td class="td-num td-green">$8–12B</td><td>Hock Tan guided 3GW in 2027</td></tr>
+              <tr><td>ByteDance</td><td class="td-num td-green">$6–10B</td><td>Large inference workloads; US GPU restricted</td></tr>
+              <tr><td>AI Networking / DSPs</td><td class="td-num td-green">$12–18B</td><td>Scales with accelerator deployment</td></tr>
+              <tr><td class="td-bold">Bottom-Up Total</td><td class="td-num td-green td-bold">$79–115B</td><td>Mid-point ~$97B — convergent with guidance</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;"><strong style="color:#f1f5f9;">Scale check:</strong> 10 GW total installed capacity × ~$200B/GW (industry estimate for XPU ecosystems) = ~$2T total market. Broadcom capturing $100B = ~5% share. That is not an aggressive assumption.</p>
+      </div>
+
+      <div class="card">
+        <h3>The Bear Case: Execution Risk Is Real</h3>
+        <p><strong style="color:#f87171;">Risk 1 — TSMC Capacity:</strong> Hock Tan himself warned that "TSMC capacity is maxed out." With Apple, Nvidia, AMD, and Broadcom all competing for 3nm/2nm capacity, supply constraints could delay delivery timelines by 2–3 quarters.</p>
+        <p><strong style="color:#f87171;">Risk 2 — Customer Capex Cycles:</strong> Hyperscaler AI capex has defied gravity for 3 years. A macro shock, antitrust action, or AI "winter" moment could compress budgets rapidly. Microsoft and Google both have history of sudden capex pivots.</p>
+        <p><strong style="color:#f87171;">Risk 3 — Nvidia Fights Back:</strong> Nvidia's Blackwell Ultra and Rubin architectures will be aggressively priced. If Nvidia offers better performance-per-dollar at scale, some customers could delay XPU transitions. Nvidia is also investing in Ethernet alternatives.</p>
+        <p><strong style="color:#f87171;">Risk 4 — Execution Complexity:</strong> Shipping 6 distinct custom chips simultaneously across 6 customers on 3nm/2nm TSMC processes, meeting 2027 delivery windows — that is an extraordinary engineering challenge. One missed tape-out pushes revenue into FY2028.</p>
+        <div class="warn-box" style="margin-top:12px;">
+          <strong>Our Assessment:</strong> The $100B target for AI chip revenue in CY2027 has a <strong>~55–65% probability</strong> of being achieved. The infrastructure is in place (TSMC bookings secured, supply chain committed), but execution risk for 6 simultaneous programs is non-trivial. We model $85–110B as the realistic range.
+        </div>
+      </div>
+    </div>
+
+    <!-- Gigawatt math chart -->
+    <div class="chart-card" style="margin-top:8px;">
+      <div class="chart-title">From Gigawatts to Dollars — The $100B Revenue Build</div>
+      <div class="chart-sub">Estimated XPU + Networking revenue contribution by customer, CY2027 base case ($B)</div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="customerRevChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 4: 5-YEAR PROJECTIONS ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">5-Year Revenue & Profit Projections (FY2026–FY2030)</div>
+      <div class="section-tag">Financial Model</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3>Key Modeling Assumptions</h3>
+      <div class="two-col" style="margin-top:8px;margin-bottom:0;">
+        <div>
+          <p><strong style="color:#f1f5f9;">Semiconductor / AI Segment:</strong> AI revenue grows from ~$4B/quarter in Q2 FY2025 to $10.7B in Q2 FY2026 and continues ramping as all 6 XPU programs scale. Non-AI semiconductor (networking, broadband, storage) grows 8–12% annually — steady but not the story.</p>
+          <p><strong style="color:#f1f5f9;">Infrastructure Software:</strong> VMware integration complete; subscription conversion driving 9–12% annual growth. This segment provides durable, high-margin recurring revenue ($27B in FY2025) that offsets AI cyclicality.</p>
+        </div>
+        <div>
+          <p><strong style="color:#f1f5f9;">Margins:</strong> EBITDA margin stays in 67–70% range as AI mix (lower gross margin than software but massive scale) balances VMware's high-margin software contribution. FCF conversion ~40–42% of revenue structurally.</p>
+          <p><strong style="color:#f1f5f9;">Capital Return:</strong> $10B buyback authorized; Broadcom has consistently returned 90%+ of FCF. Share count declining ~2–3% annually via repurchases, providing EPS leverage beyond earnings growth.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap card">
+      <h3 style="margin-bottom:16px;">Base Case 5-Year Financial Model</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fiscal Year</th>
+            <th class="td-num">AI Revenue</th>
+            <th class="td-num">Semi Revenue</th>
+            <th class="td-num">Infra Software</th>
+            <th class="td-num">Total Revenue</th>
+            <th class="td-num">YoY Growth</th>
+            <th class="td-num">Adj. EBITDA</th>
+            <th class="td-num">EBITDA Margin</th>
+            <th class="td-num">Non-GAAP EPS</th>
+            <th class="td-num">FCF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FY2024 (A)</td>
+            <td class="td-num">$12.2B</td>
+            <td class="td-num">$30.1B</td>
+            <td class="td-num">$21.5B</td>
+            <td class="td-num td-bold">$51.6B</td>
+            <td class="td-num td-green">+44%</td>
+            <td class="td-num">$31.9B</td>
+            <td class="td-num">61.8%</td>
+            <td class="td-num">~$4.60</td>
+            <td class="td-num">$19.4B</td>
+          </tr>
+          <tr>
+            <td>FY2025 (A)</td>
+            <td class="td-num">$21.2B</td>
+            <td class="td-num">$36.9B</td>
+            <td class="td-num">$27.0B</td>
+            <td class="td-num td-bold">$63.9B</td>
+            <td class="td-num td-green">+24%</td>
+            <td class="td-num">$40.0B</td>
+            <td class="td-num">62.6%</td>
+            <td class="td-num">~$6.40</td>
+            <td class="td-num">$25.9B</td>
+          </tr>
+          <tr style="background:rgba(59,130,246,.04);">
+            <td>FY2026 (E)</td>
+            <td class="td-num td-blue">~$42B</td>
+            <td class="td-num td-blue">~$50B</td>
+            <td class="td-num td-blue">~$30B</td>
+            <td class="td-num td-bold td-blue">~$80B</td>
+            <td class="td-num td-green">+25%</td>
+            <td class="td-num">~$54B</td>
+            <td class="td-num">~67%</td>
+            <td class="td-num td-blue">~$8.50</td>
+            <td class="td-num">~$33B</td>
+          </tr>
+          <tr style="background:rgba(59,130,246,.04);">
+            <td>FY2027 (E)</td>
+            <td class="td-num td-blue">~$90B</td>
+            <td class="td-num td-blue">~$63B</td>
+            <td class="td-num td-blue">~$33B</td>
+            <td class="td-num td-bold td-blue">~$96B</td>
+            <td class="td-num td-green">+20%</td>
+            <td class="td-num">~$65B</td>
+            <td class="td-num">~68%</td>
+            <td class="td-num td-blue">~$10.50</td>
+            <td class="td-num">~$40B</td>
+          </tr>
+          <tr style="background:rgba(59,130,246,.04);">
+            <td>FY2028 (E)</td>
+            <td class="td-num td-blue">~$115B</td>
+            <td class="td-num td-blue">~$76B</td>
+            <td class="td-num td-blue">~$36B</td>
+            <td class="td-num td-bold td-blue">~$112B</td>
+            <td class="td-num td-green">+17%</td>
+            <td class="td-num">~$77B</td>
+            <td class="td-num">~68%</td>
+            <td class="td-num td-blue">~$12.80</td>
+            <td class="td-num">~$46B</td>
+          </tr>
+          <tr style="background:rgba(59,130,246,.04);">
+            <td>FY2029 (E)</td>
+            <td class="td-num td-blue">~$135B</td>
+            <td class="td-num td-blue">~$88B</td>
+            <td class="td-num td-blue">~$40B</td>
+            <td class="td-num td-bold td-blue">~$128B</td>
+            <td class="td-num td-green">+14%</td>
+            <td class="td-num">~$88B</td>
+            <td class="td-num">~69%</td>
+            <td class="td-num td-blue">~$15.00</td>
+            <td class="td-num">~$53B</td>
+          </tr>
+          <tr style="background:rgba(59,130,246,.04);">
+            <td>FY2030 (E)</td>
+            <td class="td-num td-blue">~$150B</td>
+            <td class="td-num td-blue">~$99B</td>
+            <td class="td-num td-blue">~$44B</td>
+            <td class="td-num td-bold td-blue">~$143B</td>
+            <td class="td-num td-green">+12%</td>
+            <td class="td-num">~$99B</td>
+            <td class="td-num">~69%</td>
+            <td class="td-num td-blue">~$17.50</td>
+            <td class="td-num">~$59B</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;font-size:11px;color:var(--muted);">Note: FY ends October. (A) = Actual. (E) = Research estimate. AI Revenue is the sub-segment of Semiconductor Solutions. "Semi Revenue" is total semiconductor segment inclusive of AI. FY2026 reflects Q1 actual + Q2 guided + Q3/Q4 modeled. FY2027 assumes $90–100B AI chip run-rate consistent with Hock Tan guidance.</p>
+    </div>
+
+    <div class="chart-card" style="margin-top:24px;">
+      <div class="chart-title">Revenue Mix Evolution: AI Chip Share of Total Revenue</div>
+      <div class="chart-sub">$ Billions — FY2022 through FY2030E (Base Case)</div>
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="revenueStackChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 5: KEY GROWTH DRIVER ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Most Important Growth Driver: Custom Silicon at Hyperscale</div>
+      <div class="section-tag">Structural Thesis</div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Why Custom Silicon Is the Primary Driver</h3>
+        <p>Broadcom's single most important growth driver is its <strong style="color:#60a5fa;">XPU co-design and manufacturing services business</strong>. This is not a commodity chip business — it is a deep engineering partnership with the world's largest AI spenders.</p>
+        <p>The unit economics are compelling: a 1 GW data center deployment of custom XPUs represents roughly <strong style="color:#34d399;">$10–15B in revenue</strong> to Broadcom over its installation cycle. As clusters scale from 100MW → 1GW → 10GW (OpenAI's stated target), revenue per customer scales proportionally.</p>
+        <p>Critically, <strong style="color:#f1f5f9;">custom silicon creates switching costs</strong>. Once a hyperscaler's training pipeline is built around a Broadcom-designed XPU, migrating away requires re-engineering the entire software stack — a multi-year, multi-billion dollar undertaking. This is a durable competitive moat.</p>
+        <p>The second pillar — <strong style="color:#06b6d4;">AI networking</strong> — is often overlooked. As XPU clusters scale to thousands of chips, inter-chip communication bandwidth becomes the bottleneck. Broadcom's Ethernet switch silicon (Tomahawk, Jericho) is the dominant interconnect for these deployments, capturing incremental revenue that scales with every XPU sale.</p>
+      </div>
+
+      <div class="card">
+        <h3>Growth Driver Hierarchy</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Driver</th><th>FY26 Revenue Est.</th><th>Outlook</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="td-bold">1</td><td><strong>XPU Custom Accelerators</strong></td><td class="td-num td-green">~$30–35B</td><td class="td-green">Accelerating</td></tr>
+              <tr><td class="td-bold">2</td><td>AI Networking (Ethernet)</td><td class="td-num td-green">~$8–12B</td><td class="td-green">Rapid Growth</td></tr>
+              <tr><td class="td-bold">3</td><td>VMware / Infra Software</td><td class="td-num td-blue">~$30B</td><td class="td-blue">Steady +10%/yr</td></tr>
+              <tr><td class="td-bold">4</td><td>Non-AI Semiconductor</td><td class="td-num td-blue">~$7–9B</td><td class="td-blue">Stable +8%/yr</td></tr>
+              <tr><td class="td-bold">5</td><td>Dividend / Buyback</td><td class="td-num">—</td><td class="td-yellow">EPS Accretive</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="highlight" style="margin-top:14px;">
+          <strong>The key insight:</strong> Broadcom is not a semiconductor company that also does software. It is increasingly a <strong>hyperscaler infrastructure partner</strong> — positioned at the intersection of custom silicon, networking, and enterprise virtualization. This combination is uniquely defensible and commands premium multiples.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 6: VALUATION ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Valuation Context</div>
+      <div class="section-tag">Multiples Analysis</div>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <h3>Current Trading Multiples</h3>
+        <table>
+          <tbody>
+            <tr><td>Market Cap</td><td class="td-num td-bold">~$1.47T</td></tr>
+            <tr><td>Enterprise Value</td><td class="td-num td-bold">~$1.52T</td></tr>
+            <tr><td>EV / TTM EBITDA</td><td class="td-num td-blue">~40x</td></tr>
+            <tr><td>Forward P/E (FY26)</td><td class="td-num td-blue">~23x</td></tr>
+            <tr><td>PEG Ratio</td><td class="td-num td-green">0.58x</td></tr>
+            <tr><td>EV / FCF</td><td class="td-num td-blue">~52x</td></tr>
+            <tr><td>Gross Margin</td><td class="td-num td-green">77%</td></tr>
+            <tr><td>EBITDA Margin</td><td class="td-num td-green">68%</td></tr>
+            <tr><td>FCF / Revenue</td><td class="td-num td-green">41%</td></tr>
+            <tr><td>Dividend Yield</td><td class="td-num">~0.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Comp Table — AI Chip Peers</h3>
+        <table>
+          <thead><tr><th>Company</th><th>Forward P/E</th><th>EV/EBITDA</th><th>Rev Growth</th></tr></thead>
+          <tbody>
+            <tr><td class="td-bold" style="color:#60a5fa;">AVGO</td><td class="td-num">23x</td><td class="td-num">40x</td><td class="td-num td-green">+47% Q2</td></tr>
+            <tr><td>NVDA</td><td class="td-num">28x</td><td class="td-num">45x</td><td class="td-num td-green">+78% TTM</td></tr>
+            <tr><td>AMD</td><td class="td-num">22x</td><td class="td-num">32x</td><td class="td-num td-green">+24% TTM</td></tr>
+            <tr><td>MRVL</td><td class="td-num">26x</td><td class="td-num">35x</td><td class="td-num td-green">+20% TTM</td></tr>
+            <tr><td>INTC</td><td class="td-num">18x</td><td class="td-num">12x</td><td class="td-num td-red">−7% TTM</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;font-size:11px;color:var(--muted);">AVGO trades at a discount to Nvidia on forward P/E despite comparable or faster AI revenue growth — suggesting valuation re-rating potential as AI revenue contributions become clearer.</p>
+      </div>
+      <div class="card">
+        <h3>Analyst Price Targets</h3>
+        <table>
+          <thead><tr><th>Firm</th><th>Target</th><th>Rating</th></tr></thead>
+          <tbody>
+            <tr><td>JPMorgan</td><td class="td-num td-bold">$500</td><td class="td-green">Overweight</td></tr>
+            <tr><td>Morgan Stanley</td><td class="td-num td-bold">$470</td><td class="td-green">Overweight</td></tr>
+            <tr><td>Argus</td><td class="td-num td-bold">$425</td><td class="td-green">Buy</td></tr>
+            <tr><td>Street High</td><td class="td-num td-bold">$582</td><td class="td-green">Buy</td></tr>
+            <tr><td>Street Low</td><td class="td-num td-bold">$223</td><td class="td-yellow">Hold</td></tr>
+            <tr><td class="td-bold">Consensus</td><td class="td-num td-bold td-green">$431</td><td class="td-green">Strong Buy</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;font-size:11px;color:var(--muted);">27/29 analysts rate Strong Buy. Wide range reflects genuine uncertainty around AI capex durability and 2027 $100B delivery. Source: TipRanks / MarketBeat, March 2026.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 7: STOCK SCENARIOS ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">3-Year Stock Price Scenario Analysis (2026–2029)</div>
+      <div class="section-tag">Investment Outlook</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3>Scenario Framework — Key Variables</h3>
+      <p>Current price: ~<strong style="color:#f1f5f9;">$313</strong> &nbsp;·&nbsp; Shares outstanding: ~4.7B &nbsp;·&nbsp; Analysis horizon: 3 years (to end of FY2028/CY2029)</p>
+      <p>Three scenarios are modeled based on the two most important variables: <strong>(1)</strong> whether AI chip revenue achieves Hock Tan's $100B+ 2027 target, and <strong>(2)</strong> the P/E multiple investors assign given macroeconomic conditions and AI capex sustainability.</p>
+    </div>
+
+    <div class="scenario-grid">
+      <!-- BULL -->
+      <div class="scenario-card sc-bull">
+        <div class="sc-label">Bull Case — Best</div>
+        <div class="sc-title">AI Supercycle Confirmed</div>
+        <div class="sc-price">$680–$850</div>
+        <div class="sc-range">Range by end of FY2028 / early 2029</div>
+        <div class="sc-item">AI chip rev. hits $110B+ in CY2027 — <strong>Hock Tan's target exceeded</strong></div>
+        <div class="sc-item">All 6 XPU customers scale on schedule; OpenAI Titan ramps ahead of plan</div>
+        <div class="sc-item">FY2028 revenue: ~$125–135B, EPS: ~$14–16</div>
+        <div class="sc-item">Market re-rates AVGO to 45–50x forward P/E as software comps applied</div>
+        <div class="sc-item">No major macro disruption; hyperscaler AI capex sustains $300B+ annually</div>
+        <div class="sc-item">TSMC capacity constraints resolved via 2nm ramp in 2026</div>
+        <div class="sc-upside">+117% to +172% upside from $313</div>
+        <p style="margin-top:14px;font-size:11px;color:var(--muted);">Probability: ~25%</p>
+      </div>
+      <!-- BASE -->
+      <div class="scenario-card sc-base">
+        <div class="sc-label">Base Case — Normal</div>
+        <div class="sc-title">Steady AI Infrastructure Build</div>
+        <div class="sc-price">$440–$560</div>
+        <div class="sc-range">Range by end of FY2028 / early 2029</div>
+        <div class="sc-item">AI chip revenue reaches $85–100B in CY2027 — target approximately met</div>
+        <div class="sc-item">Minor delays in 1–2 XPU programs; OpenAI Titan ships H2 2027</div>
+        <div class="sc-item">FY2028 revenue: ~$108–118B, EPS: ~$12–14</div>
+        <div class="sc-item">AVGO trades at 35–40x forward P/E — in-line with current premium</div>
+        <div class="sc-item">VMware integration complete; software margin expands to 72–75%</div>
+        <div class="sc-item">Fed easing supports multiple expansion; no US-China chip crisis</div>
+        <div class="sc-upside">+41% to +79% upside from $313</div>
+        <p style="margin-top:14px;font-size:11px;color:var(--muted);">Probability: ~50%</p>
+      </div>
+      <!-- BEAR -->
+      <div class="scenario-card sc-bear">
+        <div class="sc-label">Bear Case — Worst</div>
+        <div class="sc-title">AI Capex Correction</div>
+        <div class="sc-price">$180–$260</div>
+        <div class="sc-range">Range by end of FY2028 / early 2029</div>
+        <div class="sc-item">AI chip revenue disappoints at $60–70B — 30–40% below guidance</div>
+        <div class="sc-item">2–3 XPU programs delayed; TSMC supply constrained into 2028</div>
+        <div class="sc-item">FY2028 revenue: ~$80–90B, EPS: ~$8–9</div>
+        <div class="sc-item">Multiple compression to 20–25x P/E as AI growth narrative cools</div>
+        <div class="sc-item">Macro recession; hyperscaler capex cut 30–40% in 2027–28</div>
+        <div class="sc-item">Nvidia successfully defends GPU market share; XPU adoption slower</div>
+        <div class="sc-upside">−17% to −43% downside from $313</div>
+        <p style="margin-top:14px;font-size:11px;color:var(--muted);">Probability: ~25%</p>
+      </div>
+    </div>
+
+    <!-- Scenario chart -->
+    <div class="chart-card" style="margin-top:24px;">
+      <div class="chart-title">3-Year Stock Price Path — Bull / Base / Bear Scenarios</div>
+      <div class="chart-sub">Estimated AVGO stock price trajectory Q1 2026 through Q4 FY2028 · Current price ~$313</div>
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="scenarioChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Catalyst Timeline -->
+    <div class="card" style="margin-top:24px;">
+      <h3>Key Catalysts to Watch — 12–24 Month Horizon</h3>
+      <div class="two-col" style="margin-top:12px;">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">Q2 FY2026 — June 2026</div>
+            <div class="tl-title">Q2 Earnings — AI Revenue Confirmation</div>
+            <div class="tl-desc">$10.7B AI revenue target. Miss here would be a major negative catalyst; beat would accelerate re-rating toward bull case.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">H2 2026</div>
+            <div class="tl-title">OpenAI Titan XPU First Deliveries</div>
+            <div class="tl-desc">Broadcom ships OpenAI's first custom AI chip. Confirmation of 1GW+ deployment timeline is critical for 2027 revenue build.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Q4 FY2026 — Oct/Nov 2026</div>
+            <div class="tl-title">Full-Year FY2026 Results</div>
+            <div class="tl-desc">Will determine if $80B+ FY2026 revenue is achievable. Also sets guidance for FY2027 — the pivotal $100B year.</div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">FY2027 Earnings Calls</div>
+            <div class="tl-title">$100B Verification Quarters</div>
+            <div class="tl-desc">Each quarterly call in FY2027 will test the $100B thesis. Sequential AI revenue growth must exceed ~$8B/quarter to hit target.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026–2027 Ongoing</div>
+            <div class="tl-title">TSMC 2nm Production Ramp</div>
+            <div class="tl-desc">Broadcom has secured 2nm capacity bookings. Any announcement of supply chain expansion significantly reduces execution risk.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Ongoing</div>
+            <div class="tl-title">7th Customer Announcement</div>
+            <div class="tl-desc">Hock Tan has hinted at pipeline beyond 6 customers. A 7th XPU customer announcement would be a significant positive catalyst.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 8: BULL/BEAR DEBATE ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">The Key Debate: Bull vs. Bear Arguments</div>
+      <div class="section-tag">Investment Thesis</div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="color:#34d399;">Bull Arguments</h3>
+        <p>✓ <strong style="color:#f1f5f9;">$100B AI revenue has bottom-up support.</strong> Working customer by customer — Google, OpenAI, Meta, Anthropic, ByteDance — the math converges on $85–110B. This is not a top-down aspirational forecast.</p>
+        <p>✓ <strong style="color:#f1f5f9;">Supply chain secured.</strong> TSMC bookings in place. "We have secured the supply chain" — Hock Tan. This level of visibility is extraordinary for a forward 2-year forecast.</p>
+        <p>✓ <strong style="color:#f1f5f9;">Valuation is reasonable.</strong> 23x forward P/E with 30%+ EPS growth and 68% EBITDA margins. PEG ratio of 0.58x is actually cheap versus historical tech comps at similar growth stages.</p>
+        <p>✓ <strong style="color:#f1f5f9;">VMware moat underappreciated.</strong> The $27B software segment (growing 10%+ annually) effectively makes AVGO a diversified tech conglomerate — not a pure-play cyclical chip company. This provides massive downside protection.</p>
+        <p>✓ <strong style="color:#f1f5f9;">Network effects in custom silicon.</strong> Each XPU program creates deep technical dependencies. Customers don't switch engineers after 5 years of co-development.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#f87171;">Bear Arguments</h3>
+        <p>✗ <strong style="color:#f1f5f9;">AI capex is cyclical, not secular.</strong> History shows enterprise IT buildouts overshoot, then pause. 2024–2025 capex growth of 50%+ is unsustainable. If hyperscalers pull back in 2027–28, AVGO's 2027 revenue trajectory collapses.</p>
+        <p>✗ <strong style="color:#f1f5f9;">Nvidia is fighting back hard.</strong> Blackwell Ultra and Rubin represent massive performance leaps. If Nvidia maintains a 2–3x performance advantage, some customers may defer XPU programs to maintain GPU optionality.</p>
+        <p>✗ <strong style="color:#f1f5f9;">Execution complexity is extreme.</strong> Six simultaneous 2nm XPU programs across six different customer architectures is an unprecedented engineering challenge. History suggests multi-customer tape-out schedules frequently slip.</p>
+        <p>✗ <strong style="color:#f1f5f9;">Concentration risk.</strong> Google alone likely represents 30–35% of AI revenue. One customer pulling back or delaying causes massive revenue shortfall.</p>
+        <p>✗ <strong style="color:#f1f5f9;">Valuation leaves little room for error.</strong> At $1.47T market cap, even a 10% revenue miss triggers severe multiple compression. The stock has limited buffer against disappointment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SOURCES ─── -->
+  <div class="sources">
+    <h4>Sources & References</h4>
+    <ul>
+      <li><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-first-quarter-fiscal-year-2026-financial" target="_blank">Broadcom Q1 FY2026 Earnings Release — March 4, 2026 (investors.broadcom.com)</a></li>
+      <li><a href="https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript/" target="_blank">AVGO Q1 FY2026 Earnings Call Transcript — March 4, 2026 (The Motley Fool)</a></li>
+      <li><a href="https://www.cnbc.com/2026/03/04/broadcom-sees-ai-chip-sales-significantly-over-100-billion-in-2027.html" target="_blank">Broadcom CEO Hock Tan: AI chip revenue "significantly above $100B" in 2027 (CNBC, March 4, 2026)</a></li>
+      <li><a href="https://investors.broadcom.com/news-releases/news-release-details/openai-and-broadcom-announce-strategic-collaboration-deploy-10" target="_blank">OpenAI and Broadcom Strategic Collaboration Announcement — 10GW XPU Deployment (October 2025)</a></li>
+      <li><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025" target="_blank">Broadcom FY2025 Full-Year Results (investors.broadcom.com)</a></li>
+      <li><a href="https://www.tipranks.com/stocks/avgo/forecast" target="_blank">AVGO Analyst Price Targets — TipRanks, March 2026</a></li>
+      <li><a href="https://stockanalysis.com/stocks/avgo/forecast/" target="_blank">Broadcom Stock Forecast & Analyst Ratings — StockAnalysis.com</a></li>
+      <li><a href="https://markets.financialcontent.com/stocks/article/marketminute-2026-3-24-broadcoms-ai-revenue-rockets-106-to-84-billion-as-custom-silicon-dominates-the-infrastructure-build-out" target="_blank">Broadcom's AI Revenue Rockets 106% — FinancialContent, March 24, 2026</a></li>
+      <li><a href="https://www.webpronews.com/broadcoms-100-billion-forecast-signals-a-shift-to-custom-silicon-dominance/" target="_blank">Broadcom's $100B Forecast Signals Custom Silicon Dominance — WebProNews</a></li>
+    </ul>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> This report is for informational and educational purposes only. It does not constitute financial advice, a solicitation, or a recommendation to buy or sell any security. All projections and estimates are the analyst's own and carry significant uncertainty. Actual results may differ materially. Always consult a qualified financial advisor before making investment decisions. Data as of March 26, 2026.
+  </div>
+
+</div>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <p>© 2026 shinerocky Research Hub · <a href="../">All Reports</a> · <a href="https://github.com/shinerocky/claude" target="_blank">GitHub</a> · Not financial advice</p>
+</footer>
+
+<!-- ══════════════════════ CHARTS ══════════════════════ -->
+<script>
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = '#1e2d47';
+  Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+  Chart.defaults.font.size = 11;
+
+  const tooltipPlugin = {
+    backgroundColor: '#111827',
+    borderColor: '#1e2d47',
+    borderWidth: 1,
+    titleColor: '#f1f5f9',
+    bodyColor: '#94a3b8',
+    padding: 10,
+    cornerRadius: 6,
+  };
+
+  // ── Chart 1: Quarterly Revenue ──
+  new Chart(document.getElementById('quarterlyRevChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Q1 FY24','Q2 FY24','Q3 FY24','Q4 FY24','Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26G'],
+      datasets: [
+        {
+          label: 'Semiconductor Solutions',
+          data: [7.2, 7.1, 7.3, 8.2, 8.1, 8.4, 9.8, 10.5, 12.5, 14.8],
+          backgroundColor: 'rgba(59,130,246,0.75)',
+          stack: 'a',
+        },
+        {
+          label: 'Infrastructure Software',
+          data: [4.6, 5.3, 5.8, 6.0, 6.7, 6.8, 7.2, 6.6, 6.8, 7.2],
+          backgroundColor: 'rgba(6,182,212,0.75)',
+          stack: 'a',
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{ position:'top' }, tooltip: tooltipPlugin },
+      scales: {
+        x: { stacked: true, grid:{ display:false } },
+        y: { stacked: true, ticks: { callback: v => '$'+v+'B' } }
+      }
+    }
+  });
+
+  // ── Chart 2: AI Revenue ──
+  new Chart(document.getElementById('aiRevenueChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Q1 FY24','Q2 FY24','Q3 FY24','Q4 FY24','Q1 FY25','Q2 FY25','Q3 FY25','Q4 FY25','Q1 FY26','Q2 FY26G'],
+      datasets: [
+        {
+          label: 'AI Revenue ($B)',
+          data: [2.3, 3.1, 3.1, 4.0, 4.1, 3.8, 5.8, 7.5, 8.4, 10.7],
+          backgroundColor: (ctx) => {
+            const i = ctx.dataIndex;
+            return i >= 9 ? 'rgba(245,158,11,0.8)' : 'rgba(16,185,129,0.75)';
+          },
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{ display:false }, tooltip: tooltipPlugin },
+      scales: {
+        x: { grid:{ display:false } },
+        y: { ticks: { callback: v => '$'+v+'B' } }
+      }
+    }
+  });
+
+  // ── Chart 3: Customer Revenue ──
+  new Chart(document.getElementById('customerRevChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Google TPU', 'OpenAI Titan', 'AI Networking', 'Meta MTIA', 'Anthropic', 'ByteDance'],
+      datasets: [{
+        label: 'CY2027 Base Case Revenue ($B)',
+        data: [32, 20, 15, 12, 10, 8],
+        backgroundColor: ['#1d4ed8','#7c3aed','#0e7490','#065f46','#92400e','#7f1d1d'],
+        borderRadius: 5,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{ display:false }, tooltip: tooltipPlugin },
+      scales: {
+        x: { ticks: { callback: v => '$'+v+'B' } },
+        y: { grid:{ display:false } }
+      }
+    }
+  });
+
+  // ── Chart 4: Revenue Stack ──
+  new Chart(document.getElementById('revenueStackChart'), {
+    type: 'bar',
+    data: {
+      labels: ['FY22','FY23','FY24','FY25','FY26E','FY27E','FY28E','FY29E','FY30E'],
+      datasets: [
+        { label: 'AI Revenue', data: [1.0, 3.8, 12.2, 21.2, 42, 90, 115, 135, 150], backgroundColor: 'rgba(59,130,246,0.8)', stack:'a' },
+        { label: 'Non-AI Semi', data: [29.5, 32.0, 17.9, 15.6, 9, 9, 9.5, 10, 10.5], backgroundColor: 'rgba(99,102,241,0.7)', stack:'a' },
+        { label: 'Infra Software', data: [2.7, 0, 21.5, 27.0, 30, 33, 36, 40, 44], backgroundColor: 'rgba(6,182,212,0.7)', stack:'a' },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{ position:'top' }, tooltip: tooltipPlugin },
+      scales: {
+        x: { stacked:true, grid:{display:false} },
+        y: { stacked:true, ticks:{ callback: v => '$'+v+'B' } }
+      }
+    }
+  });
+
+  // ── Chart 5: Scenario ──
+  new Chart(document.getElementById('scenarioChart'), {
+    type: 'line',
+    data: {
+      labels: ['Q1 FY26\n(Now)','Q2 FY26','Q3 FY26','Q4 FY26','Q1 FY27','Q2 FY27','Q3 FY27','Q4 FY27','Q1 FY28','Q2 FY28','Q3 FY28','Q4 FY28'],
+      datasets: [
+        {
+          label: 'Bull Case',
+          data: [313, 350, 390, 430, 490, 540, 600, 650, 700, 730, 770, 810],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.08)',
+          borderWidth: 2, borderDash: [], pointRadius: 3, fill: false, tension: 0.3,
+        },
+        {
+          label: 'Base Case',
+          data: [313, 330, 350, 370, 390, 410, 430, 450, 470, 490, 510, 530],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.06)',
+          borderWidth: 2.5, pointRadius: 3, fill: false, tension: 0.3,
+        },
+        {
+          label: 'Bear Case',
+          data: [313, 290, 265, 245, 230, 220, 210, 205, 200, 195, 190, 185],
+          borderColor: '#ef4444',
+          backgroundColor: 'rgba(239,68,68,0.06)',
+          borderWidth: 2, borderDash: [5,3], pointRadius: 3, fill: false, tension: 0.3,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          ...tooltipPlugin,
+          callbacks: { label: ctx => ' '+ctx.dataset.label+': $'+ctx.raw }
+        }
+      },
+      scales: {
+        x: { grid:{ display:false } },
+        y: { ticks:{ callback: v => '$'+v }, min: 100, max: 900 }
+      }
+    }
+  });
+
+  // Fade-in
+  const obs = new IntersectionObserver(e => e.forEach(en => {
+    if(en.isIntersecting){ en.target.style.opacity='1'; en.target.style.transform='translateY(0)'; }
+  }), { threshold:0.05 });
+  document.querySelectorAll('.card, .chart-card, .scenario-card').forEach((el,i) => {
+    el.style.opacity='0'; el.style.transform='translateY(18px)';
+    el.style.transition=`opacity .4s ease ${i*0.04}s, transform .4s ease ${i*0.04}s`;
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
